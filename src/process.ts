@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { Eyes } from '@applitools/eyes-images';
 import type { PlannedItem } from './plan.js';
 
 export interface ProcessContext {
@@ -5,10 +7,16 @@ export interface ProcessContext {
   serverUrl: string;
 }
 
-/**
- * TODO: the real work goes here (for example, open an Eyes test and upload the file).
- * Keep network calls in this file so plan.ts stays pure and easy to test.
- */
-export async function processItem(item: PlannedItem, _context: ProcessContext): Promise<void> {
-  throw new Error(`processItem is not implemented yet (called for "${item.testName}")`);
+/** Opens one Eyes test per file and checks the image against its baseline. */
+export async function processItem(item: PlannedItem, context: ProcessContext): Promise<void> {
+  const eyes = new Eyes();
+  eyes.setApiKey(context.apiKey);
+  eyes.setServerUrl(context.serverUrl);
+  try {
+    await eyes.open('eyes-folder-check', item.testName);
+    await eyes.checkImage(await readFile(item.path), item.testName);
+    await eyes.close(false);
+  } finally {
+    await eyes.abortIfNotClosed();
+  }
 }

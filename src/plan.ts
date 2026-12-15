@@ -13,7 +13,7 @@ export interface PlannedItem {
   testName: string;
 }
 
-export const DEFAULT_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.pdf'];
+export const DEFAULT_EXTENSIONS = ['.png', '.jpg', '.jpeg'];
 
 /** Turns a file path into a stable test name: "reports/Q3 Summary.pdf" -> "reports/Q3 Summary". */
 export function testNameFor(relativePath: string): string {
