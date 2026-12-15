@@ -1,6 +1,6 @@
-# {{name}}
+# eyes-folder-check
 
-{{description}}
+Runs a visual test in Eyes for every image in a folder
 
 <!-- TEMPLATE NOTE (delete this block in your project)
 This repo is the FDE template for companion apps: tools that enhance Applitools Eyes without
@@ -20,7 +20,7 @@ TODO: replace with the exact steps a customer runs, then test them on a clean ma
 Requires Node.js 20 or later.
 
 ```
-npm install -g https://github.com/applitools/{{name}}/releases/latest/download/{{name}}.tgz
+npm install -g https://github.com/applitools/eyes-folder-check/releases/latest/download/eyes-folder-check.tgz
 ```
 
 ## Use
@@ -28,13 +28,13 @@ npm install -g https://github.com/applitools/{{name}}/releases/latest/download/{
 See what would be processed, without sending anything:
 
 ```
-{{name}} --folder ./files --dry-run
+eyes-folder-check --folder ./files --dry-run
 ```
 
 Run it:
 
 ```
-{{name}} --folder ./files
+eyes-folder-check --folder ./files
 ```
 
 | Flag | What it does |
@@ -59,7 +59,7 @@ Run it:
 
 ## Support
 
-Support level: **{{support}}**. Owner: {{owner}}. Backup: {{backup_owner}}. Ticket: {{jira}}.
+Support level: **maintained**. Owner: Chris Allulis. Backup: Alex Man. Ticket: FDE-64.
 
 This is a Forward Deployed Engineering deliverable, not part of the Applitools product.
 

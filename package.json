@@ -1,14 +1,14 @@
 {
-  "name": "fde-template-companion-app",
+  "name": "eyes-folder-check",
   "version": "0.1.0",
-  "description": "FDE template: a tool that enhances Applitools Eyes without connecting to another system.",
+  "description": "Runs a visual test in Eyes for every image in a folder",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "bin": {
-    "fde-template-companion-app": "dist/bin.js"
+    "eyes-folder-check": "dist/bin.js"
   },
   "files": [
     "dist",
