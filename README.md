@@ -42,16 +42,6 @@ eyes-folder-check --folder ./files
 | `APPLITOOLS_API_KEY` | yes | Your Applitools API key |
 | `APPLITOOLS_SERVER_URL` | no | Your Eyes server. Default `https://eyesapi.applitools.com` |
 
-## Webhook mode
-
-Run `eyes-folder-check --serve` on a machine your CI can reach. After each build, have CI call:
-
-```
-curl -X POST "http://build-box:8080/hooks/check?folder=./screenshots"
-```
-
-The folder is checked in the background. No setup needed.
-
 ## Data and safety
 
 - **Reads from your machine:** the image files in the folder you pass, and nothing else

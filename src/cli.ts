@@ -19,16 +19,11 @@ export async function main(argv: string[], env: NodeJS.ProcessEnv, out: (line: s
       recursive: { type: 'boolean', default: false },
       ext: { type: 'string' },
       'dry-run': { type: 'boolean', default: false },
-      serve: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h' },
     },
   });
   if (values.help) {
     out(HELP);
-    return 0;
-  }
-  if (values.serve) {
-    (await import('./webhook.js')).serve(env);
     return 0;
   }
   if (!values.folder) {
